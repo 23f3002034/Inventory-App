@@ -6,17 +6,20 @@ from dotenv import load_dotenv
 load_dotenv()
 
 def create_app():
-    app = Flask(__name__)
+    is_vercel = bool(os.environ.get('VERCEL') or os.environ.get('VERCEL_ENV') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'))
+    
+    if is_vercel:
+        app = Flask(__name__, instance_path='/tmp')
+        default_db = 'sqlite:////tmp/inventory.sqlite3'
+    else:
+        app = Flask(__name__)
+        default_db = 'sqlite:///inventory.sqlite3'
     
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY') or 'secret123'
     
-    if os.environ.get('VERCEL') or os.environ.get('VERCEL_ENV'):
-        default_db = 'sqlite:////tmp/inventory.sqlite3'
-    else:
-        default_db = 'sqlite:///inventory.sqlite3'
-        
     db_uri = (os.getenv('DATABASE_URI') or '').strip()
     app.config['SQLALCHEMY_DATABASE_URI'] = db_uri if db_uri else default_db
+    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     app.debug = (os.getenv('DEBUG') or 'False').lower() in ('true', '1', 't')
     
     db.init_app(app)
