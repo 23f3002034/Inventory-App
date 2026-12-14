@@ -290,20 +290,6 @@ tbody tr:hover {
     flex-direction: column;
     justify-content: flex-start;
 }
-
-/* making the app device-friendly */
-@media (max-width: 768px) {
-    body {
-        padding: 12px 14px;
-    }
-
-    h1 {
-        font-size: 1.9rem;
-    }
-
-    h2 {
-        font-size: 1.25rem;
-    }
     
 .landing-top-nav {
     display: flex;
