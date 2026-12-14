@@ -8,15 +8,16 @@ load_dotenv()
 def create_app():
     app = Flask(__name__)
     
-    app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'secret123')
-
-    if os.environ.get('VERCEL'):
-        default_db = 'sqlite:////tmp/inventory.sqlite3'   #making the app ready for Vercel deployment
+    app.config['SECRET_KEY'] = os.getenv('SECRET_KEY') or 'secret123'
+    
+    if os.environ.get('VERCEL') or os.environ.get('VERCEL_ENV'):
+        default_db = 'sqlite:////tmp/inventory.sqlite3'
     else:
         default_db = 'sqlite:///inventory.sqlite3'
-
-    app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URI', default_db)
-    app.debug = os.getenv('DEBUG', 'True').lower() in ('true', '1', 't')
+        
+    db_uri = (os.getenv('DATABASE_URI') or '').strip()
+    app.config['SQLALCHEMY_DATABASE_URI'] = db_uri if db_uri else default_db
+    app.debug = (os.getenv('DEBUG') or 'False').lower() in ('true', '1', 't')
     
     db.init_app(app)
 
