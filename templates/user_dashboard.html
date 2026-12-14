@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>User Dashboard</title>
+</head>
+<body>
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid black; padding-bottom: 10px;">
+        <div>
+            <h2 style="display: inline; margin-right: 15px;">Welcome, {{ this_user.username }}</h2>
+            <a href="/user/profile/{{ this_user.id }}"><button>View / Update Profile</button></a>
+            <a href="/user/requests/{{ this_user.id }}"><button>Past Requests</button></a>
+        </div>
+        <div>
+            <form action="/home/{{ this_user.id }}" method="get" style="display: inline;">
+                <input type="text" name="q" placeholder="Search product or category..." value="{{ search_query }}">
+                <button type="submit">Search</button>
+                {% if search_query %}<a href="/home/{{ this_user.id }}"><button type="button">Clear</button></a>{% endif %}
+            </form>
+            <a href="/cart/{{ this_user.id }}"><button>Cart ({{ cart_count }})</button></a>
+            <a href="/logout"><button>Logout</button></a>
+        </div>
+    </div>
+
+    <h3>All Products</h3>
+    <div style="max-height: 450px; overflow-y: auto; border: 1px solid black;">
+        <table border="1" cellpadding="8" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Available Quantity</th>
+                    <th>Units</th>
+                    <th>Cost/Unit</th>
+                    <th>Add to Cart</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prod in all_prod %}
+                <tr id="prod-{{ prod.id }}">
+                    <td>{{ prod.id }}</td>
+                    <td>{{ prod.name }}</td>
+                    <td>{{ prod.category }}</td>
+                    <td>{{ prod.quantity }}</td>
+                    <td>{{ prod.units }}</td>
+                    <td>{{ prod.cost }}</td>
+                    <td>
+                        {% if prod.quantity > 0 %}
+                        <form action="/cart/add/{{ prod.id }}/{{ this_user.id }}" method="post">
+                            <input type="number" name="quantity" value="1" min="1" max="{{ prod.quantity }}" style="width: 50px;" required>
+                            <button type="submit">Add to Cart</button>
+                        </form>
+                        {% else %}
+                        <span>Out of Stock</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Username Already Exists</title>
+</head>
+<body>
+    <div style="width: 400px; margin: 100px auto; border: 1px solid black; padding: 20px; text-align: center;">
+        <h2>Username Already Exists</h2>
+        <p>This username is already taken. Please choose another.</p>
+        <a href="/register"><button>Try Another Username</button></a>
+        <a href="/login"><button>Login Instead</button></a>
+    </div>
+</body>
+</html>

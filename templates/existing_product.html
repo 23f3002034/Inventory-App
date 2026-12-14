@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Product Already Exists</title>
+</head>
+<body>
+    <div style="width: 400px; margin: 100px auto; border: 1px solid black; padding: 20px; text-align: center;">
+        <h2>Product Already Exists</h2>
+        <p>The product <strong>"{{ prod.name }}"</strong> already exists in the inventory. You can search for it on your dashboard and update its details instead.</p>
+        <a href="/manager?q={{ prod.name }}"><button>Search & Update Product</button></a>
+        <a href="/create"><button>Create Another Product</button></a>
+    </div>
+</body>
+</html>

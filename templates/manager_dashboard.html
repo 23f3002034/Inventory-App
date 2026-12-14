@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Manager Dashboard</title>
+</head>
+<body>
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid black; padding-bottom: 10px;">
+        <h2>Welcome, Manager!</h2>
+        <div>
+            <form action="/manager" method="get" style="display: inline;">
+                <input type="text" name="q" placeholder="Search product or category..." value="{{ search_query }}">
+                <button type="submit">Search</button>
+                {% if search_query %}<a href="/manager"><button type="button">Clear</button></a>{% endif %}
+            </form>
+            <a href="/logout"><button>Logout</button></a>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+        <h3>All Products</h3>
+        <a href="/create"><button>+ Create New Product</button></a>
+    </div>
+
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Available Quantity</th>
+                <th>Units</th>
+                <th>Cost/Unit</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prod in all_prod %}
+            <tr>
+                <td>{{ prod.id }}</td>
+                <td>{{ prod.name }}</td>
+                <td>{{ prod.category }}</td>
+                <td>{{ prod.quantity }}</td>
+                <td>{{ prod.units }}</td>
+                <td>{{ prod.cost }}</td>
+                <td>
+                    <a href="/update/{{ prod.id }}"><button>Update</button></a>
+                    <a href="/delete/{{ prod.id }}"><button>Delete</button></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 style="margin-top: 30px;">Purchase Orders</h3>
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Product</th>
+                <th>Quantity Requested</th>
+                <th>Units</th>
+                <th>Net Amount</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for grp in grouped_requests %}
+            <tr>
+                <td>{{ grp.user.username if grp.user else 'Deleted User' }}</td>
+                <td>{{ grp.user.email if grp.user else 'N/A' }}</td>
+                <td>{{ grp.user.phone or 'Not Provided' if grp.user else 'N/A' }}</td>
+                <td>{{ grp.user.address if grp.user else 'N/A' }}</td>
+                <td>{{ grp.product_name }}</td>
+                <td>{{ grp.total_quantity }}</td>
+                <td>{{ grp.product_units }}</td>
+                <td>{{ grp.net_amount }}</td>
+                <td>
+                    <form action="/manager/group_status/fulfilled" method="post" style="display:inline;">
+                        <input type="hidden" name="req_ids" value="{{ grp.req_ids | join(',') }}">
+                        <button type="submit">Fulfilled</button>
+                    </form>
+                    <form action="/manager/group_status/cancelled" method="post" style="display:inline;">
+                        <input type="hidden" name="req_ids" value="{{ grp.req_ids | join(',') }}">
+                        <button type="submit">Cancelled</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" style="text-align: center;">No pending purchase orders.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

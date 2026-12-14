@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>User Profile</title>
+</head>
+<body>
+    <div style="width: 350px; margin: 50px auto; border: 1px solid black; padding: 20px;">
+        <h2>View / Update Profile</h2>
+        <form action="/user/profile/{{ this_user.id }}" method="post">
+            <label for="username">Username</label><br>
+            <input type="text" id="username" name="username" value="{{ this_user.username }}" required><br><br>
+
+            <label for="email">Email</label><br>
+            <input type="email" id="email" name="email" value="{{ this_user.email }}" required><br><br>
+
+            <label for="phone">Phone Number (Optional)</label><br>
+            <input type="text" id="phone" name="phone" value="{{ this_user.phone or '' }}"><br><br>
+
+            <label for="address">Address</label><br>
+            <textarea id="address" name="address" required>{{ this_user.address }}</textarea><br><br>
+
+            <label for="password">New Password (leave blank to keep current)</label><br>
+            <input type="password" id="password" name="pwd"><br><br>
+
+            <input type="submit" value="Update Profile">
+        </form>
+
+        <hr style="margin: 20px 0;">
+
+        <form action="/user/delete/{{ this_user.id }}" method="post" onsubmit="return confirm('Are you sure you want to delete your profile? All your unfulfilled orders will be automatically cancelled.');">
+            <button type="submit">Delete Profile</button>
+        </form>
+        <br>
+        <a href="/home/{{ this_user.id }}"> <- Back to Dashboard</a>
+    </div>
+</body>
+</html>

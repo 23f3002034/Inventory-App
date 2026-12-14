@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Update Product</title>
+</head>
+<body>
+    <div style="width: 350px; margin: 60px auto; border: 1px solid black; padding: 20px;">
+        <h2>Update Product Details</h2>
+        <form action="/update/{{ prod.id }}" method="post">
+            <label for="product_name">Product Name</label><br>
+            <input type="text" id="product_name" name="name" value="{{ prod.name }}" required><br><br>
+
+            <label for="product_category">Product Category</label><br>
+            <input type="text" id="product_category" name="cat" value="{{ prod.category }}" required><br><br>
+
+            <label for="quantity">Quantity</label><br>
+            <input type="number" id="quantity" name="qu" value="{{ prod.quantity }}" min="0" required><br><br>
+
+            <label for="units">Units</label><br>
+            <input type="text" id="units" name="units" value="{{ prod.units }}" required><br><br>
+
+            <label for="cost_per_unit">Cost Per Unit</label><br>
+            <input type="number" id="cost_per_unit" name="cu" value="{{ prod.cost }}" min="1" required><br><br>
+
+            <input type="submit" value="Update Product">
+        </form>
+        <br>
+        <a href="/manager"> <- Back to Dashboard</a>
+    </div>
+</body>
+</html>

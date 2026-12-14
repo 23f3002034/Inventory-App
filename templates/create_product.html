@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Create Product</title>
+</head>
+<body>
+    <div style="width: 350px; margin: 60px auto; border: 1px solid black; padding: 20px;">
+        <h2>Create a New Product</h2>
+        <form action="/create" method="post">
+            <label for="product_name">Product Name</label><br>
+            <input type="text" id="product_name" name="name" required><br><br>
+
+            <label for="product_category">Product Category</label><br>
+            <input type="text" id="product_category" name="cat" required><br><br>
+
+            <label for="initial_quantity">Initial Quantity</label><br>
+            <input type="number" id="initial_quantity" name="iq" min="1" required><br><br>
+
+            <label for="units">Units (e.g., kg, litre, pieces)</label><br>
+            <input type="text" id="units" name="units" required><br><br>
+
+            <label for="cost_per_unit">Cost Per Unit</label><br>
+            <input type="number" id="cost_per_unit" name="cu" min="1" required><br><br>
+            
+            <input type="submit" value="Create Product">
+        </form>
+        <br>
+        <a href="/manager"> <- Back to Dashboard</a>
+    </div>
+</body>
+</html>

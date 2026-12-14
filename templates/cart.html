@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Shopping Cart</title>
+</head>
+<body>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>{{ this_user.username }}'s Cart</h2>
+        <a href="/home/{{ this_user.id }}"><button> <- Back to Dashboard</button></a>
+    </div>
+
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Units</th>
+                <th>Cost/Unit</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.product.category }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.product.units }}</td>
+                <td>{{ item.product.cost }}</td>
+                <td>{{ item.quantity * item.product.cost }}</td>
+                <td>
+                    <form action="/cart/remove/{{ item.id }}/{{ this_user.id }}" method="post">
+                        <button type="submit">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" style="text-align: center;">Your cart is empty.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if items %}
+    <div style="margin-top: 20px;">
+        <h3>Total Amount: {{ total_amount }}</h3>
+        <form action="/cart/place_order/{{ this_user.id }}" method="post">
+            <button type="submit">Place Order</button>
+        </form>
+    </div>
+    {% endif %}
+</body>
+</html>

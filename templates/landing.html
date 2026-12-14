@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuickCart — Inventory & Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="landing-wrapper">
+        <!-- Top Right Manager Login -->
+        <div class="landing-top-nav">
+            <div class="brand-wordmark">quick<span>cart</span></div>
+            <div>
+                <a href="/products"><button class="btn-yellow">All Products</button></a>
+                <a href="/register"><button>New User Registration</button></a>
+                <a href="/login"><button class="btn-red">Login</button></a>
+            </div>
+        </div>
+
+        <!-- Central Page -->
+        <div class="hero-stage">
+            <div>
+                <div class="hero-tag">Live Inventory & Instant Ordering</div>
+                <h1>Daily essentials, <span class="accent-orange">home electronics</span> & <span class="accent-red">groceries.</span></h1>
+                <p class="hero-subtitle">
+                    Browse real-time warehouse stock — from farm-fresh groceries and pantry essentials to everyday fashion and gadgets — and place orders seamlessly.
+                </p>
+                <div class="category-pills">
+                    <span class="pill">Fresh Fruits</span>
+                    <span class="pill">Milk & Dairy</span>
+                    <span class="pill">Footwear & Shoes</span>
+                    <span class="pill">Electronics</span>
+                </div>
+            </div>
+
+            <!-- Floating Images -->
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <img src="{{ url_for('static', filename='images/fruits.jpg') }}" alt="Fresh Groceries">
+                    <div class="photo-label">
+                        <span>Fresh Fruits</span>
+                    </div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="{{ url_for('static', filename='images/clothing.png') }}" alt="Latest Fashion">
+                    <div class="photo-label">
+                        <span>Clothing</span>
+                    </div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="{{ url_for('static', filename='images/shoe_image.jpg') }}" alt="Shoes & Footwear">
+                    <div class="photo-label">
+                        <span>Footwear</span>
+                    </div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="{{ url_for('static', filename='images/electronics.png') }}" alt="Daily Electronics">
+                    <div class="photo-label">
+                        <span>Electronics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>All Products</title>
+</head>
+<body>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>All Available Products</h2>
+        <a href="/"><button> <- Back to Home</button></a>
+    </div>
+
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Available Quantity</th>
+                <th>Units</th>
+                <th>Cost per Unit</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prod in all_prod %}
+            <tr>
+                <td>{{ prod.id }}</td>
+                <td>{{ prod.name }}</td>
+                <td>{{ prod.category }}</td>
+                <td>{{ prod.quantity }}</td>
+                <td>{{ prod.units }}</td>
+                <td>{{ prod.cost }}</td>
+                <td>
+                    {% if prod.quantity > 0 %}
+                        <a href="/login?next_prod={{ prod.id }}"><button>Add to Cart</button></a>
+                    {% else %}
+                        <span>Out of Stock</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

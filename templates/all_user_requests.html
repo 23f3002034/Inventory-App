@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Past Requests</title>
+</head>
+<body>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>{{ this_user.username }}'s Past Requests</h2>
+        <a href="/home/{{ this_user.id }}"><button> <- Back to Dashboard</button></a>
+    </div>
+
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <thead>
+            <tr>
+                <th>Req ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Quantity Requested</th>
+                <th>Units</th>
+                <th>Cost/Unit</th>
+                <th>Net Amount</th>
+                <th>Status</th>
+                <th>Action / Rating & Review</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in all_requests %}
+            <tr>
+                <td>{{ req.id }}</td>
+                <td>{{ req.product_name }}</td>
+                <td>{{ req.product_category }}</td>
+                <td>{{ req.quantity }}</td>
+                <td>{{ req.product_units }}</td>
+                <td>{{ req.product_cost }}</td>
+                <td>{{ req.quantity * req.product_cost }}</td>
+                <td>{{ req.status }}</td>
+                <td>
+                    {% if req.status == 'requested' %}
+                        <form action="/user/cancel_request/{{ req.id }}/{{ this_user.id }}" method="post">
+                            <button type="submit">Cancel Order</button>
+                        </form>
+                    {% elif req.status == 'fulfilled' %}
+                        {% if req.rating or req.review %}
+                            {% if req.rating %}<strong>Rating:</strong> {{ req.rating }}/5 <br>{% endif %}
+                            {% if req.review %}<strong>Review:</strong> {{ req.review }}{% endif %}
+                        {% else %}
+                            <form action="/user/review/{{ req.id }}/{{ this_user.id }}" method="post">
+                                <label>Rating (1-5):</label>
+                                <input type="number" name="rating" min="1" max="5" style="width: 40px;">
+                                <input type="text" name="review" placeholder="Write review...">
+                                <button type="submit">Submit</button>
+                            </form>
+                        {% endif %}
+                    {% else %}
+                        <span>-</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" style="text-align: center;">No past requests found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Login</title>
+</head>
+<body>
+    <div style="width: 350px; margin: 100px auto; border: 1px solid black; padding: 20px;">
+        <h2>Login</h2>
+        <form action="/login" method="post">
+            <input type="hidden" name="next_prod" value="{{ next_prod }}">
+            
+            <label for="identifier">Username or Email</label><br>
+            <input type="text" id="identifier" name="identifier" required><br><br>
+
+            <label for="password">Password</label><br>
+            <input type="password" id="password" name="pwd" required><br><br>
+            
+            <input type="submit" value="Login">
+        </form>
+        <br>
+        <div>Don't have an account? <a href="/register{% if next_prod %}?next_prod={{ next_prod }}{% endif %}">Register here</a></div>
+        <div><a href="/"> <- Back to Home</a></div>
+    </div>
+</body>
+</html>

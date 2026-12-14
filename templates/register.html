@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>User Registration</title>
+</head>
+<body>
+    <div style="width: 350px; margin: 60px auto; border: 1px solid black; padding: 20px;">
+        <h2>New User Registration</h2>
+        <form action="/register" method="post">
+            <input type="hidden" name="next_prod" value="{{ next_prod }}">
+            
+            <label for="username">Username</label><br>
+            <input type="text" id="username" name="username" required><br><br>
+
+            <label for="email">Email</label><br>
+            <input type="email" id="email" name="email" required><br><br>
+
+            <label for="phone">Phone Number (Optional)</label><br>
+            <input type="text" id="phone" name="phone"><br><br>
+
+            <label for="address">Address</label><br>
+            <textarea id="address" name="address" required></textarea><br><br>
+
+            <label for="password">Password</label><br>
+            <input type="password" id="password" name="pwd" required><br><br>
+            
+            <input type="submit" value="Register">
+        </form>
+        <br>
+        <div>Already registered? <a href="/login{% if next_prod %}?next_prod={{ next_prod }}{% endif %}">Login here</a></div>
+        <div><a href="/"> <- Back to Home</a></div>
+    </div>
+</body>
+</html>
