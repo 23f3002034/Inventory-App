@@ -1,4 +1,4 @@
-# Inventory-Management-App
+# Inventory-App
 ## A platform to sell stock and fulfil customer orders.
 
 
